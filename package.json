@@ -1,0 +1,11 @@
+{
+  "name": "motion-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic, AI-first motion graphics engine combining HTML5 Canvas, Virtual Camera Rig, Arabic Kinetic Typography, Style Presets, Beat Sync, and Headless Chrome + FFmpeg export.",
+  "scripts": {
+    "studio": "sh bin/serve.sh",
+    "render": "node cli/render.mjs"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+output/
+*.mp4
+*.webm
+*.mov
+.DS_Store
+.env
