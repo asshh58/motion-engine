@@ -1,0 +1,19 @@
+{
+  "name": "Motion Engine Cloud Studio",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ffmpeg chromium",
+  "forwardPorts": [8787],
+  "portsAttributes": {
+    "8787": {
+      "label": "Motion Engine Studio",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.formatOnSave": true
+      }
+    }
+  }
+}
