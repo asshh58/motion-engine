@@ -1,0 +1,53 @@
+name: Cloud MP4 Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: "Demo ID (e.g. arabic-launch, onetake-product, sketch-explainer)"
+        required: false
+        default: "arabic-launch"
+      scene:
+        description: "Optional relative path to JSON scene file (overrides demo)"
+        required: false
+        default: ""
+      out:
+        description: "Output MP4 filename inside output/"
+        required: false
+        default: "render.mp4"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Chromium & FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg chromium-browser fonts-noto-core fonts-noto-color-emoji || sudo apt-get install -y ffmpeg chromium fonts-noto-core
+
+      - name: Render MP4 in Headless Chrome
+        env:
+          CHROME_PATH: /usr/bin/chromium
+        run: |
+          if [ ! -x "$CHROME_PATH" ] && [ -x /usr/bin/chromium-browser ]; then
+            export CHROME_PATH=/usr/bin/chromium-browser
+          fi
+          if [ -n "${{ inputs.scene }}" ]; then
+            node cli/render.mjs --scene "${{ inputs.scene }}" --out "output/${{ inputs.out }}"
+          else
+            node cli/render.mjs --demo "${{ inputs.demo }}" --out "output/${{ inputs.out }}"
+          fi
+
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: motion-render-${{ github.run_number }}
+          path: output/${{ inputs.out }}
