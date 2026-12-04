@@ -6,3 +6,5 @@ output/
 *.mov
 .DS_Store
 .env
+# Proprietary Thmanyah font binaries: fetch from the official source and keep local only.
+/assets/fonts/thmanyah/

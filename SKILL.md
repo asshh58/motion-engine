@@ -7,7 +7,8 @@ description: Create, preview, and export deterministic Arabic and English motion
 
 When the user asks to create a motion graphics video, reel, explainer, or product teaser:
 
-1. **Read `STYLE.md`** first to pick the right style preset (`editorial-dark`, `kinetic-arabic`, `product-launch`, `bauhaus-geo`, `sketch-paper`, `neon-cyber`), aspect ratio (`1920x1080`, `1080x1920`, `1080x1080`), and Arabic typography rules.
+1. **Read `STYLE.md` and `docs/THMANYAH-FONTS.md`** first. For every Arabic motion request, use the Thmanyah font family by default when locally installed: Thmanyah Sans for UI, captions and most body copy; Thmanyah Serif Display for short, high-impact headlines; Thmanyah Serif Text for longer editorial text. Respect an explicit user font choice. If local files are absent, follow the official-download/setup instructions; never silently substitute another family when the user expects Thmanyah—report the missing font and use a sensible system fallback only to keep previewing.
+1.5. **Load fonts before preview/render**: ensure the browser/Canvas rendering context has loaded the chosen family and wait for `document.fonts.ready` before capturing frames; inspect Arabic shaping, RTL order and weights in Studio. Font binaries are intentionally excluded from GitHub; see `docs/THMANYAH-FONTS.md`.
 2. **Design the Storyboard & Scene File**:
    - Create a scene JSON or JS module inside `scenes/<name>.json` (or `src/demos/`) using `defineComposition` schema:
      - `camera`: continuous `x`, `y`, `zoom`, `rotation` keyframes (`onetake` style).
